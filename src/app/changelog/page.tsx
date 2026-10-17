@@ -4,6 +4,31 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 
 const releases = [
   {
+    version: "v3.2.0",
+    build: "Build 29",
+    date: "October 17, 2026",
+    changes: [
+      "The video release \u2014 a complete YouTube-backed video experience: personalised feed, YouTube search, channel pages with subscriptions, threaded comments, Shorts, chapters and scrub previews",
+      "Videos now play as videos through the music player instead of a second one, and open as videos from every surface on Android TV \u2014 artist shelves, albums, playlists, home, search, quick picks and the library",
+      "Video downloads: dedicated download service, a parallel block downloader for much faster transfers, per-video progress \u2014 and downloaded videos now play with the network off",
+      "Captions on Android TV, drawn over the picture exactly as they are on the phone, switched by one app-wide setting",
+      "Video playback rebuilt around a single load path that reports why it cannot complete, and a queue with one owner \u2014 fixing skips that replayed the current video, videos vanishing from the queue, and a player that claimed to be playing a video that was never moving",
+      "New Android TV fullscreen player with remote-driven transport controls, a navigable queue panel, a video quality picker and subtitles",
+      "New Android TV idle dimmer \u2014 the whole app turns down when nothing has been pressed, with an on/off toggle and an adjustable 15\u2013600 second timer",
+      "Android TV interface: unified Google TV / Android TV scaling with Interface Size (0.8\u20131.6) and Font Size (0.8\u20132.5) settings",
+      "Picture-in-picture and a draggable floating minimised video player on mobile",
+      "Video quality and codec ladder, preferring standard frame rate streams, with SponsorBlock support",
+      "Videos now appear in the widget, Discord Rich Presence and Last.fm, and video history \u2014 with channel subscriptions \u2014 is in the library",
+      "Fixed foreground-service notification crashes against the Android 15/16 contract, songs skipping themselves, and queue persistence running on the main thread",
+      "Aura Canvas now defaults on and looks up canvas.auramusic.site, and stays playable with no connection",
+      "Substantially expanded translations, including an overhaul of Simplified Chinese",
+    ],
+    compareUrl:
+      "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.1.0...v3.2.0",
+    releaseUrl:
+      "https://github.com/TeamAuraMusic/AuraMusic/releases/tag/v3.2.0",
+  },
+  {
     version: "v3.1.0",
     build: "Build 28",
     date: "August 31, 2026",
@@ -463,14 +488,28 @@ export default function ChangelogPage() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={release.compareUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 mt-4 text-xs font-medium text-orange-600 dark:text-orange-400 hover:underline"
-                    >
-                      Full changelog <ExternalLink className="w-3 h-3" />
-                    </a>
+                    <div className="flex items-center gap-4 mt-4">
+                      <a
+                        href={release.compareUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 dark:text-orange-400 hover:underline"
+                      >
+                        Full changelog <ExternalLink className="w-3 h-3" />
+                      </a>
+                      {/* Only where there is a release page to go to, rather than
+                          every release pointing at one that does not exist yet. */}
+                      {"releaseUrl" in release && (
+                        <a
+                          href={release.releaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 dark:text-orange-400 hover:underline"
+                        >
+                          Release notes <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}

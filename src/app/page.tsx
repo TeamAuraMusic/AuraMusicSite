@@ -58,6 +58,38 @@ const DOWNLOAD_URLS = {
     "https://github.com/TeamAuraMusic/AuraMusic/releases/latest/download/AuraMusic-Tv.apk",
 };
 
+/**
+ * The per-architecture builds. Same app, smaller download, and the server that
+ * serves them decides - so they are offered as what they are, a choice under the
+ * main variants rather than a fourth thing to understand.
+ */
+const ARCH_DOWNLOADS = [
+  {
+    id: "arm64",
+    name: "ARM64",
+    detail: "Most modern phones",
+    url: "https://github.com/TeamAuraMusic/AuraMusic/releases/latest/download/AuraMusic-arm64.apk",
+  },
+  {
+    id: "armv7",
+    name: "ARMv7 (32-bit)",
+    detail: "Older and budget devices",
+    url: "https://github.com/TeamAuraMusic/AuraMusic/releases/latest/download/AuraMusic-armeabi.apk",
+  },
+  {
+    id: "x86_64",
+    name: "x86-64",
+    detail: "Most emulators and Chromebooks",
+    url: "https://github.com/TeamAuraMusic/AuraMusic/releases/latest/download/AuraMusic-x86_64.apk",
+  },
+  {
+    id: "x86",
+    name: "x86 (32-bit)",
+    detail: "Older emulators",
+    url: "https://github.com/TeamAuraMusic/AuraMusic/releases/latest/download/AuraMusic-x86.apk",
+  },
+];
+
 function TelegramIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -311,6 +343,33 @@ function DownloadModal({
             </div>
           </label>
         </div>
+
+        {/* The builds above are editions of the app. These are the same app built
+            for one processor, which download considerably less — offered
+            underneath rather than as a fourth edition, because they are not one. */}
+        <div className="mb-6">
+          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide mb-2">
+            Or pick your processor for a smaller download
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {ARCH_DOWNLOADS.map((arch) => (
+              <a
+                key={arch.id}
+                href={arch.url}
+                className="p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-orange-400 hover:bg-orange-50 dark:hover:bg-orange-500/10 transition-all"
+              >
+                <p className="text-sm font-semibold">{arch.name}</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {arch.detail}
+                </p>
+              </a>
+            ))}
+          </div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
+            Not sure? Standard works on every device and picks the right one itself.
+          </p>
+        </div>
+
         <button
           onClick={handleDownload}
           className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]"
@@ -456,7 +515,7 @@ export default function Home() {
             <ScrollReveal>
               <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-medium rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white shadow-md">
                 <span className="w-3 h-3 rounded-full bg-white/20 flex items-center justify-center text-[8px] font-bold">N</span>
-                v3.1.0 — Playback Hardening, Android TV Polish & Smaller APKs
+                v3.2.0 — Videos Play as Videos, Video Downloads & Android TV Fullscreen Player
               </div>
             </ScrollReveal>
             <ScrollReveal delay={100}>
