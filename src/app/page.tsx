@@ -26,6 +26,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import BackToTop from "@/components/BackToTop";
 import ScrollReveal from "@/components/ScrollReveal";
+import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import GitHubStats from "@/components/GitHubStats";
 
@@ -42,9 +43,12 @@ const RELEASES_URL = "https://github.com/TeamAuraMusic/AuraMusic/releases";
 const TELEGRAM_URL = "https://t.me/AuraMusicUpdates";
 const DISCORD_URL = "https://discord.gg/H6Nvy6Fs7Z";
 
+// No PayPal link: a PayPal payment is not a fee-free way to support the project.
+// Support is a plain transfer to the project owner's email, shown on the donate
+// page. Ko-fi and Liberapay are still offered for people who prefer them.
+const DONATION_EMAIL = "franklinfinyange@gmail.com";
+
 const DONATION_URLS = {
-  paypal:
-    "https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=franklinfinyange%40gmail.com&currency_code=USD&item_name=Support+Aura+Music",
   kofi: "https://ko-fi.com/chila254",
   liberapay: "https://liberapay.com/chila254",
 };
@@ -107,12 +111,41 @@ function DiscordIcon({ className }: { className?: string }) {
 }
 
 const screenshots = [
-  { src: "/screenshots/1.jpg", alt: "Home screen with Quick Picks and Keep Listening" },
-  { src: "/screenshots/2.jpg", alt: "Now Playing screen with album art" },
-  { src: "/screenshots/3.jpg", alt: "Synced lyrics display" },
-  { src: "/screenshots/4.jpg", alt: "Artist page with top songs" },
-  { src: "/screenshots/5.jpg", alt: "Music recognition (Shazam)" },
-  { src: "/screenshots/6.jpg", alt: "Listen Together with friends" },
+  {
+    src: "/screenshots/1.jpg",
+    title: "Home",
+    note: "Quick Picks, a Resume playback card and Trending Now on one screen.",
+  },
+  {
+    src: "/screenshots/2.jpg",
+    title: "Player",
+    note: "Synced lyrics, Auto scroll, and a waveform timeline for the position.",
+  },
+  {
+    src: "/screenshots/3.jpg",
+    title: "Videos",
+    note: "Continue Watching with progress on every card, plus a Feed to scroll.",
+  },
+  {
+    src: "/screenshots/4.jpg",
+    title: "Library",
+    note: "Recently watched, subscribed channels and your downloads in one place.",
+  },
+  {
+    src: "/screenshots/5.jpg",
+    title: "Artist",
+    note: "About the artist, top songs with the current track marked, and albums.",
+  },
+  {
+    src: "/screenshots/6.jpg",
+    title: "Channel",
+    note: "Subscribers and video count, then a grid of the channel's videos.",
+  },
+  {
+    src: "/screenshots/7.jpg",
+    title: "Downloads",
+    note: "An auto playlist of downloaded songs, with a track list and a Play button.",
+  },
 ];
 
 const features = [
@@ -405,8 +438,10 @@ function DonateModal({
           <X className="w-5 h-5" />
         </button>
         <h3 className="text-xl font-bold mb-4">Support AuraMusic</h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-          Choose a platform to support the project:
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5">
+          Send a Friends &amp; Family transfer to franklinfinyange@gmail.com. No
+          payment service in between. Ko-fi and Liberapay are also fine if you
+          prefer one of them.
         </p>
         <div className="space-y-3">
           <a
@@ -425,14 +460,29 @@ function DonateModal({
           >
             Liberapay
           </a>
-          <a
-            href={DONATION_URLS.paypal}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block w-full text-center px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-orange-500 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 font-medium transition-colors"
-          >
-            PayPal
-          </a>
+          <div className="rounded-xl bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 p-4">
+            <p className="text-sm font-semibold mb-1">Friends &amp; Family</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3">
+              Send a Friends &amp; Family payment in any currency to support
+              AuraMusic directly.
+            </p>
+            <div className="flex items-center gap-2">
+              <code className="flex-1 truncate rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 px-3 py-2 text-xs font-medium">
+                {DONATION_EMAIL}
+              </code>
+              <button
+                type="button"
+                onClick={() => navigator.clipboard?.writeText(DONATION_EMAIL)}
+                className="shrink-0 rounded-lg bg-zinc-900 dark:bg-white px-3 py-2 text-xs font-semibold text-white dark:text-zinc-900 hover:opacity-80 transition-opacity"
+              >
+                Copy
+              </button>
+            </div>
+            <p className="mt-3 text-[11px] text-zinc-500 dark:text-zinc-500">
+              Choose the Friends &amp; Family or personal option. Goods and
+              Services is meant for payments for goods, not for support.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -582,34 +632,57 @@ export default function Home() {
         </section>
 
         {/* ─── Screenshots Carousel ─── */}
-        <section id="screenshots" className="py-10 sm:py-14 overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 mb-8 text-center">
+        <section id="screenshots" className="py-16 sm:py-24">
+          <div className="max-w-3xl mx-auto px-4 mb-10 text-center">
             <ScrollReveal>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
                 See It in Action
               </h2>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
-                A sleek dark interface that makes album art pop. Every screen is crafted with Material 3.
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                Seven screens from the current build. Album art leads, and the
+                text stays out of the way of the picture.
               </p>
             </ScrollReveal>
           </div>
-          <div className="relative">
-            <div className="flex animate-scroll-left w-max gap-4 px-4">
-              {[...screenshots, ...screenshots].map((s, i) => (
-                <div
-                  key={i}
-                  className="flex-shrink-0 w-[160px] sm:w-[200px] rounded-xl overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-800"
-                >
-                  <Image
-                    src={s.src}
-                    alt={s.alt}
-                    width={200}
-                    height={430}
-                    className="w-full h-auto"
-                  />
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto px-4">
+            {screenshots.map((shot, i) => (
+              <ScrollReveal key={shot.title} delay={Math.min(i * 60, 300)}>
+                <figure className="group relative h-full overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div className="relative aspect-[9/16] bg-zinc-100 dark:bg-zinc-950">
+                    <Image
+                      src={shot.src}
+                      alt={`AuraMusic ${shot.title} screen`}
+                      width={640}
+                      height={1136}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                      {shot.title}
+                    </span>
+                  </div>
+                  <figcaption className="p-3">
+                    <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      {shot.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                      {shot.note}
+                    </p>
+                  </figcaption>
+                </figure>
+              </ScrollReveal>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <a
+              href={RELEASES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-orange-600 dark:text-orange-400 transition-opacity hover:opacity-80"
+            >
+              All releases
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </section>
 
@@ -626,15 +699,16 @@ export default function Home() {
                 </p>
               </div>
             </ScrollReveal>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((f, i) => (
-                <ScrollReveal key={f.title} delay={i * 20}>
-                  <div className="group p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-orange-300 dark:hover:border-orange-500/50 transition-all hover:shadow-md h-full">
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500/10 to-pink-500/10 flex items-center justify-center mb-2 group-hover:from-orange-500/20 group-hover:to-pink-500/20 transition-colors">
-                      <f.icon className="w-4 h-4 text-orange-500" />
+                <ScrollReveal key={f.title} delay={Math.min(i * 40, 300)}>
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-orange-400/60 dark:hover:border-orange-500/40 hover:shadow-xl">
+                    <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-orange-500/15 to-pink-500/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="relative mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-pink-500 text-white shadow-md shadow-orange-500/20">
+                      <f.icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-sm font-semibold mb-1">{f.title}</h3>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    <h3 className="relative mb-1 font-semibold">{f.title}</h3>
+                    <p className="relative text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                       {f.description}
                     </p>
                   </div>
@@ -660,9 +734,9 @@ export default function Home() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {techStack.map((t, i) => (
                 <ScrollReveal key={t.name} delay={i * 50}>
-                  <div className="text-center p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:shadow-md transition-shadow">
-                    <p className="font-semibold text-sm">{t.name}</p>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-500 mt-0.5">
+                  <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-400/60 dark:hover:border-orange-500/40 hover:shadow-lg">
+                    <p className="text-sm font-semibold">{t.name}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                       {t.description}
                     </p>
                   </div>
@@ -737,7 +811,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={openDownloadModal}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-full bg-white text-zinc-900 shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold rounded-full bg-white text-zinc-900 shadow-lg transition-all hover:scale-[1.02] hover:shadow-2xl"
               >
                 <Download className="w-4 h-4" />
                 Download APK
@@ -746,19 +820,22 @@ export default function Home() {
                 href={RELEASES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-full border-2 border-white/30 text-white hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold rounded-full border-2 border-white/40 text-white transition-all hover:bg-white/10"
               >
                 All Releases
               </a>
             </div>
+            <p className="mt-4 text-xs text-white/70">
+              Android 8.0+ · direct APK from GitHub · free and open source
+            </p>
           </div>
         </section>
       </main>
 
       {/* ─── Footer ─── */}
-      <footer className="py-8 border-t border-zinc-200/50 dark:border-zinc-800/50">
+      <footer className="border-t border-zinc-200/50 dark:border-zinc-800/50 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col items-center gap-5 md:flex-row md:justify-between">
             <div className="flex items-center gap-2">
               <Image
                 src="/app-icon.png"
