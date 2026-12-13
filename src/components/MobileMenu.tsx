@@ -1,99 +1,127 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
-import { Menu, X, Download } from "lucide-react";
+import { useEffect } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import DiscordIcon from "@/components/DiscordIcon";
+import TelegramIcon from "@/components/TelegramIcon";
 
-const navLinks = [
-  { href: "#features", label: "Features" },
-  { href: "#screenshots", label: "Preview" },
-  { href: "#tech", label: "Tech Stack" },
-  { href: "#faq", label: "FAQ" },
+const LINKS = [
+  { href: "/#features", label: "Features" },
+  { href: "/#screenshots", label: "Preview" },
+  { href: "/#tech", label: "Tech" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/changelog", label: "Changelog" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
-export default function MobileMenu({ onDownloadClick }: { onDownloadClick: () => void }) {
-  const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
+export default function MobileMenu({
+  open,
+  onClose,
+  onDonate,
+  onDownload,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onDonate: () => void;
+  onDownload: () => void;
+}) {
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
-  const menuContent = open ? (
-    <>
-      {/* Overlay */}
-      <div
-        className="fixed inset-0 z-[9998] bg-black/60"
-        onClick={() => setOpen(false)}
-      />
-
-      {/* Slide-in panel */}
-      <div
-        className="fixed top-0 right-0 z-[9999] h-full w-72 shadow-2xl overflow-y-auto border-l border-zinc-200 dark:border-zinc-800"
-        style={{ backgroundColor: "var(--background)", color: "var(--foreground)" }}
-      >
-        <div className="flex items-center justify-between px-4 h-16 border-b border-zinc-200/50 dark:border-zinc-800/50">
-          <span className="text-lg font-bold gradient-text">AuraMusic</span>
-          <button
-            onClick={() => setOpen(false)}
-            aria-label="Close menu"
-            className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-          >
-            <X className="w-6 h-6" />
-          </button>
-        </div>
-
-        <nav className="flex flex-col p-4 space-y-1">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="px-4 py-3 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="p-4">
-<button
-             onClick={() => {
-               setOpen(false);
-               onDownloadClick();
-             }}
-             className="flex items-center justify-center gap-2 w-full px-5 py-3 text-sm font-semibold rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white shadow-md hover:shadow-lg transition-all hover:scale-[1.02]"
-           >
-             <Download className="w-4 h-4" />
-             Download APK
-           </button>
-        </div>
-      </div>
-    </>
-  ) : null;
+  if (!open) return null;
 
   return (
     <div className="md:hidden">
       <button
-        onClick={() => setOpen(true)}
-        aria-label="Open menu"
-        className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+        type="button"
+        aria-label="Close menu"
+        onClick={onClose}
+        className="fixed inset-0 z-[90] bg-zinc-950/50 backdrop-blur-sm"
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className="fixed inset-y-0 right-0 z-[95] flex w-80 max-w-[85vw] flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
       >
-        <Menu className="w-6 h-6" />
-      </button>
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-200/70 px-4 dark:border-zinc-800/70">
+          <span className="auramusic-gradient-text bg-clip-text text-lg font-semibold text-transparent">
+            AuraMusic
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="rounded-full p-2 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
 
-      {mounted && menuContent && createPortal(menuContent, document.body)}
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-4">
+          <ul className="flex flex-col gap-1">
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={onClose}
+                  className="block rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-4 space-y-2 border-t border-zinc-200/70 pt-4 dark:border-zinc-800/70">
+            <a
+              href="https://t.me/AuraMusicUpdates"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              <TelegramIcon className="h-4 w-4" aria-hidden="true" />
+              Telegram
+            </a>
+            <a
+              href="https://discord.gg/H6Nvy6Fs7Z"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              <DiscordIcon className="h-4 w-4" aria-hidden="true" />
+              Discord
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onDonate();
+              }}
+              className="flex w-full items-center justify-center rounded-xl border border-zinc-200 px-3 py-2.5 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            >
+              Donate
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onDownload();
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-3 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
+            >
+              Download APK
+            </button>
+          </div>
+        </nav>
+      </div>
     </div>
   );
 }

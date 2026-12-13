@@ -15,8 +15,10 @@ export default function ScrollReveal({ children, delay = 0 }: ScrollRevealProps)
     const el = ref.current;
     if (!el) return;
 
-    // If IntersectionObserver is not supported, show content immediately
-    if (typeof IntersectionObserver === "undefined") {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
       setIsVisible(true);
       return;
     }
@@ -28,7 +30,7 @@ export default function ScrollReveal({ children, delay = 0 }: ScrollRevealProps)
           observer.unobserve(el);
         }
       },
-      { threshold: 0 },
+      { threshold: 0.1, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(el);
@@ -39,10 +41,8 @@ export default function ScrollReveal({ children, delay = 0 }: ScrollRevealProps)
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-8"
+      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       }`}
     >
       {children}

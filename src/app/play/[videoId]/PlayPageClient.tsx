@@ -3,184 +3,119 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Download,
-  Play,
-  ChevronLeft,
-} from "lucide-react";
+import { Download, Play, ArrowLeft, Music2 } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 const AURAMUSIC_SCHEME = "auramusic://";
 const GITHUB_REPO = "https://github.com/TeamAuraMusic/AuraMusic";
-const TELEGRAM_URL = "https://t.me/AuraMusicUpdates";
-const DISCORD_URL = "https://discord.gg/H6Nvy6Fs7Z";
+const DOWNLOAD_URL = `${GITHUB_REPO}/releases/latest/download/AuraMusic.apk`;
 
 export default function PlayPageClient({ videoId }: { videoId: string }) {
+  const [appState, setAppState] = useState<"unknown" | "supported" | "unsupported">(
+    "unknown",
+  );
+
+  useEffect(() => {
+    const timer = setTimeout(() => setAppState("unsupported"), 1800);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handleOpenApp = () => {
     window.location.href = `${AURAMUSIC_SCHEME}play/${videoId}`;
   };
 
-  const handleDownload = () => {
-    window.location.href = `${GITHUB_REPO}/releases/latest/download/AuraMusic.apk`;
-  };
-
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 flex flex-col">
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-zinc-200/50 backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 dark:border-zinc-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/app-icon.png"
-              alt="AuraMusic"
-              width={36}
-              height={36}
-              className="rounded-lg"
-            />
-            <span className="text-xl font-bold tracking-tight gradient-text">
-              AuraMusic
-            </span>
-          </Link>
-          <a
-            href={TELEGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-          >
-            Telegram
-          </a>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+      <SiteHeader
+        onDonate={() => {}}
+        onDownload={() => window.location.assign(DOWNLOAD_URL)}
+      />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full">
-          {/* Status Card */}
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-800 p-8 text-center">
-            {/* App Icon */}
-            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-orange-500/10 to-pink-500/10 flex items-center justify-center">
-              <Image src="/app-icon.png" alt="AuraMusic" width={48} height={48} className="rounded-xl" />
+      <main className="flex flex-1 items-center justify-center px-4 py-14 sm:px-6 lg:px-8">
+        <div className="w-full max-w-md">
+          <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="relative aspect-[16/9] w-full bg-zinc-100 dark:bg-zinc-950">
+              <Image
+                src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+                alt="Shared song thumbnail"
+                width={640}
+                height={360}
+                unoptimized
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                <Music2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Shared song
+              </span>
             </div>
 
-            <h1 className="text-2xl font-bold mb-2">Play in AuraMusic</h1>
-
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-              Someone shared a song with you! Open it in AuraMusic or download the app to listen.
-            </p>
-
-            {/* Song Thumbnail */}
-            <div className="bg-zinc-50 dark:bg-zinc-800 rounded-xl p-4 mb-6 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
-                <Image
-                  src={`https://i.ytimg.com/vi/${videoId}/default.jpg`}
-                  alt="Song thumbnail"
-                  width={48}
-                  height={48}
-                  className="w-full h-full object-cover"
-                  unoptimized
-                />
-              </div>
-              <div className="text-left">
-                <p className="text-sm font-semibold">Shared Song</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Tap below to play in AuraMusic
-                </p>
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="space-y-3">
-              <button
-                onClick={handleOpenApp}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]"
-              >
-                <Play className="w-4 h-4" />
-                Open in AuraMusic
-              </button>
-
-              <button
-                onClick={handleDownload}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-full border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
-              >
-                <Download className="w-4 h-4" />
-                Download AuraMusic
-              </button>
-
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Android 8.0+ • Free & Open Source
+            <div className="p-6">
+              <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
+                Play this song in AuraMusic
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Someone shared a link with you. Open it in AuraMusic to listen, or
+                install the app first if it is not on this phone yet.
               </p>
 
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                Back to Home
-              </Link>
+              <div className="mt-6 space-y-2">
+                <button
+                  type="button"
+                  onClick={handleOpenApp}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  Open in AuraMusic
+                </button>
+                <a
+                  href={DOWNLOAD_URL}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download AuraMusic
+                </a>
+              </div>
+
+              <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                Android 8.0+ · Free and open source
+              </p>
+
+              {appState === "unsupported" ? (
+                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                  AuraMusic does not look installed on this device. Download it
+                  from the button above, then open this link again.
+                </div>
+              ) : null}
             </div>
           </div>
 
-          {/* Features */}
-          <div className="mt-8 text-center">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4">
-              With AuraMusic you can:
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {["Stream Music ", "Download for offline", "Live lyrics", "Equalizer"].map((feature) => (
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {["Stream music", "Download for offline", "Live lyrics", "Equalizer"].map(
+              (feature) => (
                 <span
                   key={feature}
-                  className="px-3 py-1 text-xs rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                  className="rounded-full border border-zinc-200 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
                 >
                   {feature}
                 </span>
-              ))}
-            </div>
+              ),
+            )}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-orange-500 transition-opacity hover:opacity-80"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to the AuraMusic site
+            </Link>
           </div>
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="py-6 border-t border-zinc-200/50 dark:border-zinc-800/50">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/app-icon.png"
-              alt="AuraMusic"
-              width={28}
-              height={28}
-              className="rounded-lg"
-            />
-            <span className="font-bold gradient-text text-sm">AuraMusic</span>
-          </div>
-          <div className="flex gap-6 text-sm text-zinc-500 dark:text-zinc-400">
-            <a
-              href={`${GITHUB_REPO}/releases`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-            >
-              Releases
-            </a>
-            <a
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-            >
-              Telegram
-            </a>
-            <a
-              href={DISCORD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-            >
-              Discord
-            </a>
-          </div>
-          <p className="text-xs text-zinc-400">
-            © {new Date().getFullYear()} AuraMusic
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

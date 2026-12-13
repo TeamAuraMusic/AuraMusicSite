@@ -10,12 +10,8 @@ const STORAGE_KEY = "auramusic-theme";
 function applyTheme(theme: Theme) {
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isDark = theme === "dark" || (theme === "system" && prefersDark);
-
-  if (isDark) {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-  }
+  document.documentElement.classList.toggle("dark", isDark);
+  document.documentElement.style.colorScheme = isDark ? "dark" : "light";
 }
 
 export default function DarkModeToggle() {
@@ -24,7 +20,8 @@ export default function DarkModeToggle() {
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-    const initial = stored && ["light", "dark", "system"].includes(stored) ? stored : "system";
+    const initial =
+      stored && ["light", "dark", "system"].includes(stored) ? stored : "system";
     setTheme(initial);
     applyTheme(initial);
     setMounted(true);
@@ -37,11 +34,9 @@ export default function DarkModeToggle() {
   }, [theme, mounted]);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || theme !== "system") return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = () => {
-      if (theme === "system") applyTheme("system");
-    };
+    const handler = () => applyTheme("system");
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, [theme, mounted]);
@@ -55,10 +50,11 @@ export default function DarkModeToggle() {
   if (!mounted) {
     return (
       <button
+        type="button"
         aria-label="Toggle theme"
-        className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 dark:text-zinc-400"
       >
-        <Monitor className="w-5 h-5" />
+        <Monitor className="h-5 w-5" aria-hidden="true" />
       </button>
     );
   }
@@ -67,11 +63,12 @@ export default function DarkModeToggle() {
 
   return (
     <button
+      type="button"
       onClick={cycle}
-      aria-label={`Current theme: ${theme}. Click to change.`}
-      className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+      aria-label={`Theme: ${theme}. Click to change.`}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
     >
-      <Icon className="w-5 h-5" />
+      <Icon className="h-5 w-5" aria-hidden="true" />
     </button>
   );
 }

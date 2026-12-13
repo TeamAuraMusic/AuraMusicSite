@@ -5,6 +5,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --muted: #5c5c63;
 }
 
 @theme inline {
@@ -17,6 +18,7 @@
 .dark {
   --background: #09090b;
   --foreground: #fafafa;
+  --muted: #a1a1aa;
 }
 
 body {
@@ -25,33 +27,91 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Smooth scroll */
 html {
   scroll-behavior: smooth;
 }
 
-/* Screenshot carousel animation */
-@keyframes scroll-left {
+/* Offsets the sticky header when a page scrolls to a section id. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Everything animates only when the user asks for motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One place for the two-tone gradient used across the site. */
+@keyframes auramusic-gradient-pan {
   0% {
-    transform: translateX(0);
+    background-position: 0% 50%;
   }
+
   100% {
-    transform: translateX(-50%);
+    background-position: 200% 50%;
   }
 }
 
-.animate-scroll-left {
-  animation: scroll-left 30s linear infinite;
-}
-
-.animate-scroll-left:hover {
-  animation-play-state: paused;
-}
-
-/* Gradient text helper */
-.gradient-text {
-  background: linear-gradient(135deg, #f97316, #ec4899);
+.auramusic-gradient-text {
+  background: linear-gradient(
+    100deg,
+    #fb923c 0%,
+    #f97316 24%,
+    #ec4899 58%,
+    #f472b6 78%,
+    #fb923c 100%
+  );
+  background-size: 200% 100%;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auramusic-gradient-text {
+    animation: auramusic-gradient-pan 12s linear infinite;
+  }
+}
+
+/* Shared focus ring. Never removes the ring; it just restyles it. */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.dark :where(a, button, summary, [tabindex]):focus-visible {
+  outline-color: #fb923c;
+}
+
+::selection {
+  background: #ffedd5;
+  color: #1c1917;
+}
+
+.dark ::selection {
+  background: #fdba74;
+  color: #1c1917;
+}
+
+/* Links inside the body copy that should look like links. */
+.auramusic-link {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(249 115 22 / 0.45);
+}
+
+.auramusic-link:hover {
+  text-decoration-color: currentColor;
 }

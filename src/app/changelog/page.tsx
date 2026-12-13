@@ -1,6 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
+import GithubIcon from "@/components/GithubIcon";
+import BackToTop from "@/components/BackToTop";
+
+const RELEASES_URL = "https://github.com/TeamAuraMusic/AuraMusic/releases";
 
 const releases = [
   {
@@ -8,7 +13,7 @@ const releases = [
     build: "Build 30",
     date: "December 12, 2026",
     changes: [
-      "Redesigned the collection screens — album, artist, playlist, channel and library-mix — with a shared visual language: full-bleed hero headers with artwork-derived accent colours, rounded shelves, and an artist header that reaches the top of the screen behind the back and copy-link icons",
+      "Redesigned the collection screens (album, artist, playlist, channel and library-mix) with a shared visual language: full-bleed hero headers with artwork-derived accent colours, rounded shelves, and an artist header that reaches the top of the screen behind the back and copy-link icons",
       "Added a lock screen player with lyrics, redesigned in a One UI 9 style, with a waveform slider, always-on display transport controls, and more reliable playback; also fixed the lock-screen loading indicator colour and lyrics loader",
       "Video and queue: the floating video can be moved, the queue has its own menu, videos have their own menu, pasted playlist links open and the Automix blend is smoother; video progress resets with the session, not only on resume; the mobile video queue matches TV in order, auto-scroll and load more",
       "Downloaded videos now start with the network off, AOD transport controls work and home refreshes correctly; the Videos tab fills from the top and no longer blanks while refreshing, and video sections are drawn from several channels",
@@ -22,36 +27,31 @@ const releases = [
       "Made release builds reproducible by hardcoding the public API keys in source and tagging the exact built commit",
       "Swedish, French, Russian, Czech, Croatian and Turkish updates via Weblate",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.2.0...v3.3.0",
-    releaseUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/releases/tag/v3.3.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.2.0...v3.3.0",
+    releaseUrl: "https://github.com/TeamAuraMusic/AuraMusic/releases/tag/v3.3.0",
   },
-  
   {
     version: "v3.2.0",
     build: "Build 29",
     date: "October 17, 2026",
     changes: [
-      "The video release \u2014 a complete YouTube-backed video experience: personalised feed, YouTube search, channel pages with subscriptions, threaded comments, Shorts, chapters and scrub previews",
-      "Videos now play as videos through the music player instead of a second one, and open as videos from every surface on Android TV \u2014 artist shelves, albums, playlists, home, search, quick picks and the library",
-      "Video downloads: dedicated download service, a parallel block downloader for much faster transfers, per-video progress \u2014 and downloaded videos now play with the network off",
+      "The video release — a complete YouTube-backed video experience: personalised feed, YouTube search, channel pages with subscriptions, threaded comments, Shorts, chapters and scrub previews",
+      "Videos now play as videos through the music player instead of a second one, and open as videos from every surface on Android TV — artist shelves, albums, playlists, home, search, quick picks and the library",
+      "Video downloads: dedicated download service, a parallel block downloader for much faster transfers, per-video progress — and downloaded videos now play with the network off",
       "Captions on Android TV, drawn over the picture exactly as they are on the phone, switched by one app-wide setting",
-      "Video playback rebuilt around a single load path that reports why it cannot complete, and a queue with one owner \u2014 fixing skips that replayed the current video, videos vanishing from the queue, and a player that claimed to be playing a video that was never moving",
+      "Video playback rebuilt around a single load path that reports why it cannot complete, and a queue with one owner — fixing skips that replayed the current video, videos vanishing from the queue, and a player that claimed to be playing a video that was never moving",
       "New Android TV fullscreen player with remote-driven transport controls, a navigable queue panel, a video quality picker and subtitles",
-      "New Android TV idle dimmer \u2014 the whole app turns down when nothing has been pressed, with an on/off toggle and an adjustable 15\u2013600 second timer",
-      "Android TV interface: unified Google TV / Android TV scaling with Interface Size (0.8\u20131.6) and Font Size (0.8\u20132.5) settings",
+      "New Android TV idle dimmer — the whole app turns down when nothing has been pressed, with an on/off toggle and an adjustable 15–600 second timer",
+      "Android TV interface: unified Google TV / Android TV scaling with Interface Size (0.8–1.6) and Font Size (0.8–2.5) settings",
       "Picture-in-picture and a draggable floating minimised video player on mobile",
       "Video quality and codec ladder, preferring standard frame rate streams, with SponsorBlock support",
-      "Videos now appear in the widget, Discord Rich Presence and Last.fm, and video history \u2014 with channel subscriptions \u2014 is in the library",
+      "Videos now appear in the widget, Discord Rich Presence and Last.fm, and video history — with channel subscriptions — is in the library",
       "Fixed foreground-service notification crashes against the Android 15/16 contract, songs skipping themselves, and queue persistence running on the main thread",
       "Aura Canvas now defaults on and looks up canvas.auramusic.site, and stays playable with no connection",
       "Substantially expanded translations, including an overhaul of Simplified Chinese",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.1.0...v3.2.0",
-    releaseUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/releases/tag/v3.2.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.1.0...v3.2.0",
+    releaseUrl: "https://github.com/TeamAuraMusic/AuraMusic/releases/tag/v3.2.0",
   },
   {
     version: "v3.1.0",
@@ -69,8 +69,7 @@ const releases = [
       "Homepage layout toggle (grid/list), mini-player tweaks, expanded liquid-glass effects and full-bleed widget art",
       "Updated translations via Weblate: German, Chinese (Simplified), Russian, French, Spanish and Turkish",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.0.0...v3.1.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.0.0...v3.1.0",
   },
   {
     version: "v3.0.0",
@@ -86,8 +85,7 @@ const releases = [
       "Fixed Android Auto detection and Discord OAuth login failures",
       "Added and refined Korean translations",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.9.0...v3.0.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.9.0...v3.0.0",
   },
   {
     version: "v2.9.0",
@@ -102,8 +100,7 @@ const releases = [
       "Fixed Vosk voice recognition crash on Android 16",
       "Hindi, Turkish, and Simplified Chinese translation updates",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.8.0...v2.9.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.8.0...v2.9.0",
   },
   {
     version: "v2.8.0",
@@ -118,8 +115,7 @@ const releases = [
       "Android 14 compatibility fixes",
       "Improved CI/CD pipeline and APK artifact naming",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.7.0...v2.8.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.7.0...v2.8.0",
   },
   {
     version: "v2.7.0",
@@ -134,8 +130,7 @@ const releases = [
       "Many new translations: Chinese, German, Italian, Tamil, Arabic, Filipino",
       "Fixed Rush and BetterLyrics providers",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.6.0...v2.7.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.6.0...v2.7.0",
   },
   {
     version: "v2.6.0",
@@ -152,8 +147,7 @@ const releases = [
       "Removed CastButton from AuraCanvasOverlay for FOSS compatibility",
       "Fixed subscribed artists showing local songs instead of subscriber count",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.5.0...v2.6.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.5.0...v2.6.0",
   },
   {
     version: "v2.5.0",
@@ -169,8 +163,7 @@ const releases = [
       "Fixed start page playback and speed dial shuffle loading",
       "Updated Discord invite link to discord.gg/935CRM8u3",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.4.0...v2.5.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.4.0...v2.5.0",
   },
   {
     version: "v2.4.0",
@@ -188,8 +181,7 @@ const releases = [
       "Translation contributors now proudly listed with profile pictures",
       "New French, Spanish, and Portuguese translations via Weblate",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.3.0...v2.4.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.3.0...v2.4.0",
   },
   {
     version: "v2.3.0",
@@ -216,8 +208,7 @@ const releases = [
       "Fixed F-Droid Java version compatibility and build issues",
       "Updated JVM target to Java 21 for better compilation consistency",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.2.0...v2.3.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.2.0...v2.3.0",
   },
   {
     version: "v2.2.0",
@@ -242,8 +233,7 @@ const releases = [
       "Fixed VOSK detector memory leaks and false wake word triggers",
       "Fixed TV compilation errors, navigation focus, and white screen issues",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.1.0...v2.2.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v2.1.0...v2.2.0",
   },
   {
     version: "v2.1.0",
@@ -263,8 +253,7 @@ const releases = [
       "Removed unnecessary video toast message after successful load",
       "Updated tinypinyin version to 2.0.1",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/2.0.0...v2.1.0",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/2.0.0...v2.1.0",
   },
   {
     version: "v1.0.14",
@@ -289,8 +278,7 @@ const releases = [
       "Added Fixed width (FIXED_WIDTH) video scaling option",
       "Fixed compilation issues, duplicate declarations, and animation easing issues",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.13...v1.0.14",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.13...v1.0.14",
   },
   {
     version: "v1.0.13",
@@ -303,8 +291,7 @@ const releases = [
       "Video Playback Improvements — video songs now start at 0:00, regular songs preserve position when switching to video, parallel fetching of captions and stream URL for faster loading",
       "Fixed numerous build errors and compilation issues, missing imports, MediaLibrarySessionCallback constants, subtitle track selection, caption fetching reliability, video autoplay and thumbnail layout issues",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.12...v1.0.13",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.12...v1.0.13",
   },
   {
     version: "v1.0.12",
@@ -321,8 +308,7 @@ const releases = [
       "Fixed Explore screen not displaying mixes, podcasts, or albums",
       "Fixed duplicate Music Videos for You sections in HomeViewModel",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.11...v1.0.12",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.11...v1.0.12",
   },
   {
     version: "v1.0.11",
@@ -339,8 +325,7 @@ const releases = [
       "Fixed video mode syntax, drawable resources, exhaustive when expressions, deprecated API usage",
       "Added GitHub Actions workflow for automated builds",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.10...v1.0.11",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.10...v1.0.11",
   },
   {
     version: "v1.0.10",
@@ -357,8 +342,7 @@ const releases = [
       "Fixed video background during loading state",
       "Fixed repository URL references throughout the app",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.9...v1.0.10",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.9...v1.0.10",
   },
   {
     version: "v1.0.9",
@@ -375,8 +359,7 @@ const releases = [
       "Fixed quality selection algorithm to properly respect user preferences",
       "Repository moved to Team AuraMusic organization",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.8...v1.0.9",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.8...v1.0.9",
   },
   {
     version: "v1.0.8",
@@ -393,8 +376,7 @@ const releases = [
       "Video now properly fills the entire player area in fullscreen mode",
       "Improved video URL extraction, MIME type handling, and quality selection by resolution",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.7...v1.0.8",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.7...v1.0.8",
   },
   {
     version: "v1.0.7",
@@ -406,8 +388,7 @@ const releases = [
       "Fixed total songs not showing in Wrapped playlist (date range mismatch)",
       "Updated Java version to 17 for better compatibility",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.6...v1.0.7",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.6...v1.0.7",
   },
   {
     version: "v1.0.6",
@@ -416,12 +397,11 @@ const releases = [
     changes: [
       "Fixed SSL/TLS music recognition (Shazam) error — switched to OkHttp engine",
       "Redesigned New Releases screen with grid/card layout using YouTubeGridItem",
-      'Added "Top Artist Albums" feature to Monthly Wrapped card',
+      "Added \"Top Artist Albums\" feature to Monthly Wrapped card",
       "Updated repository URL from Auramusic-v1 to AuraMusic",
-      'UI improvements: updated notification icon, "Play on AuraMusic" text',
+      "UI improvements: updated notification icon, \"Play on AuraMusic\" text",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.5...v1.0.6",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.5...v1.0.6",
   },
   {
     version: "v1.0.5",
@@ -433,127 +413,138 @@ const releases = [
       "Fixed project naming typos (Auramusic → AuraMusic)",
       "Modernized and restructured README documentation",
     ],
-    compareUrl:
-      "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.4...v1.0.5",
+    compareUrl: "https://github.com/TeamAuraMusic/AuraMusic/compare/v1.0.4...v1.0.5",
   },
 ];
 
 export default function ChangelogPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
-      <header className="sticky top-0 z-50 border-b border-zinc-200/50 backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 dark:border-zinc-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+    <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+      <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back
           </Link>
           <div className="flex items-center gap-2">
-            <Image
-              src="/app-icon.png"
-              alt="AuraMusic"
-              width={28}
-              height={28}
-              className="rounded-lg"
-            />
-            <span className="text-lg font-bold gradient-text">AuraMusic</span>
+            <Image src="/app-icon.png" alt="" width={26} height={26} className="rounded-lg" />
+            <span className="auramusic-gradient-text bg-clip-text text-lg font-semibold text-transparent">
+              AuraMusic
+            </span>
           </div>
         </div>
       </header>
 
-      <main className="flex-grow py-16 sm:py-24">
-        <div className="max-w-3xl mx-auto px-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+      <main className="flex-1">
+        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-orange-500 dark:text-orange-400">
+            Releases
+          </p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
             Changelog
           </h1>
-          <p className="text-zinc-600 dark:text-zinc-400 mb-12">
-            What&apos;s new in each release of AuraMusic.
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+            What&apos;s new in each release of AuraMusic, in plain language.
           </p>
 
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-[15px] top-2 bottom-2 w-px bg-zinc-200 dark:bg-zinc-800" />
-
-            <div className="space-y-10">
+          <div className="relative mt-10 pl-8">
+            <div
+              aria-hidden="true"
+              className="absolute left-[7px] top-2 bottom-2 w-px bg-zinc-200 dark:bg-zinc-800"
+            />
+            <ol className="space-y-8">
               {releases.map((release, i) => (
-                <div key={release.version} className="relative pl-10">
-                  {/* Timeline dot */}
-                  <div
-                    className={`absolute left-0 top-1 w-[31px] h-[31px] rounded-full border-4 ${
+                <li key={release.version} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-8 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full ring-4 ring-white dark:ring-zinc-950 ${
                       i === 0
-                        ? "bg-gradient-to-br from-orange-500 to-pink-500 border-zinc-50 dark:border-zinc-950"
-                        : "bg-zinc-300 dark:bg-zinc-700 border-zinc-50 dark:border-zinc-950"
+                        ? "bg-gradient-to-br from-orange-500 to-pink-500"
+                        : "bg-zinc-300 dark:bg-zinc-700"
                     }`}
                   />
-
-                  <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-                    <div className="flex flex-wrap items-center gap-3 mb-4">
-                      <span className="px-3 py-1 text-sm font-bold rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white">
+                  <article className="rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-3 py-1 text-sm font-bold text-white">
                         {release.version}
                       </span>
-                      <span className="text-sm text-zinc-500 dark:text-zinc-500">
+                      <span className="text-sm text-zinc-500 dark:text-zinc-400">
                         {release.build}
                       </span>
-                      {release.date && (
-                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                      {release.date ? (
+                        <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700 dark:bg-orange-500/10 dark:text-orange-300">
                           {release.date}
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                          Date not set
                         </span>
                       )}
                     </div>
-                    <ul className="space-y-2">
+
+                    <ul className="mt-4 space-y-2.5">
                       {release.changes.map((change) => (
                         <li
                           key={change}
-                          className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
                         >
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" />
-                          {change}
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"
+                          />
+                          <span>{change}</span>
                         </li>
                       ))}
                     </ul>
-                    <div className="flex items-center gap-4 mt-4">
+
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-zinc-200/70 pt-4 text-xs dark:border-zinc-800/70">
                       <a
                         href={release.compareUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 dark:text-orange-400 hover:underline"
+                        className="inline-flex items-center gap-1 font-medium text-orange-500 transition-opacity hover:opacity-80"
                       >
-                        Full changelog <ExternalLink className="w-3 h-3" />
+                        Full changelog
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
-                      {/* Only where there is a release page to go to, rather than
-                          every release pointing at one that does not exist yet. */}
-                      {"releaseUrl" in release && (
+                      {"releaseUrl" in release && release.releaseUrl ? (
                         <a
                           href={release.releaseUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 dark:text-orange-400 hover:underline"
+                          className="inline-flex items-center gap-1 font-medium text-orange-500 transition-opacity hover:opacity-80"
                         >
-                          Release notes <ExternalLink className="w-3 h-3" />
+                          Release notes
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
-                      )}
+                      ) : null}
                     </div>
-                  </div>
-                </div>
+                  </article>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <a
-              href="https://github.com/TeamAuraMusic/AuraMusic/releases"
+              href={RELEASES_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all"
+              className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800"
             >
-              View All Releases on GitHub
-              <ExternalLink className="w-4 h-4" />
+              <GithubIcon className="h-4 w-4" aria-hidden="true" />
+              View all releases on GitHub
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
       </main>
+
+      <SiteFooter />
+      <BackToTop />
     </div>
   );
 }
