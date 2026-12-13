@@ -4,6 +4,31 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 
 const releases = [
   {
+    version: "v3.3.0",
+    build: "Build 30",
+    date: "December 12, 2026",
+    changes: [
+      "Redesigned the collection screens — album, artist, playlist, channel and library-mix — with a shared visual language: full-bleed hero headers with artwork-derived accent colours, rounded shelves, and an artist header that reaches the top of the screen behind the back and copy-link icons",
+      "Added a lock screen player with lyrics, redesigned in a One UI 9 style, with a waveform slider, always-on display transport controls, and more reliable playback; also fixed the lock-screen loading indicator colour and lyrics loader",
+      "Video and queue: the floating video can be moved, the queue has its own menu, videos have their own menu, pasted playlist links open and the Automix blend is smoother; video progress resets with the session, not only on resume; the mobile video queue matches TV in order, auto-scroll and load more",
+      "Downloaded videos now start with the network off, AOD transport controls work and home refreshes correctly; the Videos tab fills from the top and no longer blanks while refreshing, and video sections are drawn from several channels",
+      "TV queue follows what is playing, captions are readable from a sofa, and the player no longer keeps a second copy of the queue",
+      "Projectivy launcher cards can play focus previews with audio; launcher recommendations refresh, rotate and prioritise Quick Picks; previews reuse the playback resolver, prewarm focused and adjacent audio and clear stale preview URIs",
+      "Added the AuraMusic icon to TV recommendation channels and channel settings; fixed TV channel refresh, ciphered playback and the channel icon; TV now checks for updates on launch and can install them in-app",
+      "TV playlists load by YouTube browseId, VPN probes are treated as inconclusive, music keeps playing when leaving the TV app, and the dimming amount is adjustable",
+      "Added a Settings > Playback toggle for Aura Canvas looping videos on phone and TV",
+      "Downloaded songs now appear in the Albums and Artists library tabs; jumping to Home from a search clears the search stack; Hide playlist is available in every playlist menu and hides playlists everywhere",
+      "Fixed streamed songs dying mid-play with IO_BAD_HTTP_STATUS, kept the error view off the player during stream retries, and paused playback when another app holds audio focus on TV",
+      "Made release builds reproducible by hardcoding the public API keys in source and tagging the exact built commit",
+      "Swedish, French, Russian, Czech, Croatian and Turkish updates via Weblate",
+    ],
+    compareUrl:
+      "https://github.com/TeamAuraMusic/AuraMusic/compare/v3.2.0...v3.3.0",
+    releaseUrl:
+      "https://github.com/TeamAuraMusic/AuraMusic/releases/tag/v3.3.0",
+  },
+  
+  {
     version: "v3.2.0",
     build: "Build 29",
     date: "October 17, 2026",
