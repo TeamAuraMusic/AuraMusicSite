@@ -7,61 +7,84 @@ interface Stats {
   stars: number;
   downloads: number;
   version: string;
+  updatedAt?: string;
+  live?: boolean;
 }
 
-// Fallback shown while the GitHub API request runs and when it fails.
-const FALLBACK: Stats = { stars: 0, downloads: 0, version: "—" };
+// A real snapshot rendered immediately, so the row never collapses while the
+// live request is in flight. The API route replaces it with current numbers.
+const FALLBACK: Stats = {
+  stars: 147,
+  downloads: 34624,
+  version: "v3.3.0",
+};
 
-async function fetchStats(): Promise<Stats> {
-  try {
-    const [repoRes, releasesRes] = await Promise.all([
-      fetch("https://api.github.com/repos/TeamAuraMusic/AuraMusic"),
-      fetch("https://api.github.com/repos/TeamAuraMusic/AuraMusic/releases"),
-    ]);
+const CACHE_KEY = "auramusic-github-stats";
 
-    if (!repoRes.ok) throw new Error("GitHub API request failed");
-
-    const repo = await repoRes.json();
-    const releases = await releasesRes.json();
-
-    let totalDownloads = 0;
-    let latestVersion = "";
-
-    if (Array.isArray(releases) && releases.length > 0) {
-      latestVersion = releases[0].tag_name || "";
-      for (const release of releases) {
-        for (const asset of release.assets || []) {
-          totalDownloads += asset.download_count || 0;
-        }
-      }
-    }
-
-    return {
-      stars: repo.stargazers_count || 0,
-      downloads: totalDownloads,
-      version: latestVersion || "—",
-    };
-  } catch {
-    return FALLBACK;
-  }
+function isValidStats(value: unknown): value is Stats {
+  if (!value || typeof value !== "object") return false;
+  const stats = value as Stats;
+  return (
+    typeof stats.stars === "number" &&
+    typeof stats.downloads === "number" &&
+    typeof stats.version === "string" &&
+    stats.version.length > 0
+  );
 }
 
 export default function GitHubStats() {
   const [stats, setStats] = useState<Stats>(FALLBACK);
-  const [live, setLive] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  const load = useCallback(() => {
+  const load = useCallback(async () => {
     setLoading(true);
-    fetchStats().then((data) => {
+    try {
+      const response = await fetch("/api/github-stats", {
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error("Stats request failed");
+
+      const data: unknown = await response.json();
+      if (!isValidStats(data)) throw new Error("Unexpected stats payload");
+
       setStats(data);
-      setLive(data.stars > 0 || data.downloads > 0);
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+      } catch {
+        // Storage can be unavailable in private browsing; the live data is
+        // still displayed.
+      }
+    } catch {
+      // Keep the last known values on screen. The API route already falls
+      // back to a real snapshot, so there is nothing to blank out here.
+    } finally {
       setLoading(false);
-    });
+    }
   }, []);
 
   useEffect(() => {
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const parsed: unknown = JSON.parse(cached);
+        if (isValidStats(parsed)) setStats(parsed);
+      }
+    } catch {
+      // Ignore unreadable cache entries.
+    }
+
     load();
+
+    const interval = window.setInterval(load, 15 * 60 * 1000);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") load();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [load]);
 
   const items = [
@@ -75,12 +98,21 @@ export default function GitHubStats() {
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+    <div
+      className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted"
+      aria-live="polite"
+      aria-busy={loading}
+      title={
+        stats.live
+          ? "Live from GitHub"
+          : "Last known GitHub snapshot; refreshed automatically"
+      }
+    >
       {items.map((item) => (
         <span key={item.label} className="inline-flex items-center gap-1.5">
           <item.icon className="h-3.5 w-3.5 text-ember" aria-hidden="true" />
           <strong className="font-semibold tabular-nums text-foreground">
-            {loading ? "…" : item.value}
+            {item.value}
           </strong>
           {item.label}
         </span>
@@ -88,7 +120,8 @@ export default function GitHubStats() {
       <button
         type="button"
         onClick={load}
-        aria-label="Refresh live GitHub stats"
+        aria-label="Refresh GitHub stats"
+        title="Refresh GitHub stats"
         className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
       >
         <RefreshCw
@@ -96,9 +129,6 @@ export default function GitHubStats() {
           aria-hidden="true"
         />
       </button>
-      {!live && !loading ? (
-        <span className="text-[11px] text-muted/80">Live counts unavailable</span>
-      ) : null}
     </div>
   );
 }
