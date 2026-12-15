@@ -1,9 +1,12 @@
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+"use client";
+
+import { ExternalLink } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import GithubIcon from "@/components/GithubIcon";
 import BackToTop from "@/components/BackToTop";
+import DonateModal from "@/components/DonateModal";
+import { useState } from "react";
 
 const RELEASES_URL = "https://github.com/TeamAuraMusic/AuraMusic/releases";
 
@@ -418,25 +421,11 @@ const releases = [
 ];
 
 export default function ChangelogPage() {
+  const [donateOpen, setDonateOpen] = useState(false);
+  const handleDonate = () => setDonateOpen(true);
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
-      <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back
-          </Link>
-          <div className="flex items-center gap-2">
-            <Image src="/app-icon.png" alt="" width={26} height={26} className="rounded-lg" />
-            <span className="auramusic-gradient-text bg-clip-text text-lg font-semibold text-transparent">
-              AuraMusic
-            </span>
-          </div>
-        </div>
-      </header>
+      <SiteHeader onDonate={handleDonate} />
 
       <main className="flex-1">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -543,8 +532,9 @@ export default function ChangelogPage() {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter onDonate={handleDonate} />
       <BackToTop />
+      <DonateModal isOpen={donateOpen} onClose={() => setDonateOpen(false)} />
     </div>
   );
 }

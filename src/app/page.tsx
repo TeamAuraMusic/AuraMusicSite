@@ -24,6 +24,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import ScrollReveal from "@/components/ScrollReveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import DonateModal from "@/components/DonateModal";
 import BackToTop from "@/components/BackToTop";
 import GitHubStats from "@/components/GitHubStats";
 import DiscordIcon from "@/components/DiscordIcon";
@@ -34,8 +35,6 @@ const GITHUB_REPO = "https://github.com/TeamAuraMusic/AuraMusic";
 const RELEASES_URL = "https://github.com/TeamAuraMusic/AuraMusic/releases";
 const TELEGRAM_URL = "https://t.me/AuraMusicUpdates";
 const DISCORD_URL = "https://discord.gg/H6Nvy6Fs7Z";
-
-const DONATION_EMAIL = "franklinfinyange@gmail.com";
 
 const DOWNLOAD_URLS = {
   standard:
@@ -266,7 +265,7 @@ function Modal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby={labelledBy}
@@ -386,94 +385,6 @@ function DownloadModal({
         <Download className="h-4 w-4" aria-hidden="true" />
         Download {variant === "standard" ? "Standard" : variant === "cast" ? "Cast" : "Android TV"}
       </a>
-    </Modal>
-  );
-}
-
-function DonateModal({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  if (!isOpen) return null;
-
-  return (
-    <Modal onClose={onClose} labelledBy="donate-modal-title">
-      <div className="flex items-start justify-between gap-4">
-        <h2 id="donate-modal-title" className="text-lg font-semibold">
-          Support AuraMusic
-        </h2>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close dialog"
-          className="rounded-full p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            className="h-5 w-5"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-        A direct Friends &amp; Family transfer keeps the project independent. Ko-fi
-        and Liberapay are fine too, if you prefer one of them.
-      </p>
-
-      <div className="mt-5 space-y-2">
-        <a
-          href="https://ko-fi.com/chila254"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex w-full items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition-colors hover:border-orange-400 hover:bg-orange-50 dark:border-zinc-800 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10"
-        >
-          Ko-fi
-          <ExternalLink className="h-4 w-4 opacity-60" aria-hidden="true" />
-        </a>
-        <a
-          href="https://liberapay.com/chila254"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex w-full items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition-colors hover:border-orange-400 hover:bg-orange-50 dark:border-zinc-800 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10"
-        >
-          Liberapay
-          <ExternalLink className="h-4 w-4 opacity-60" aria-hidden="true" />
-        </a>
-      </div>
-
-      <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/40">
-        <p className="text-sm font-semibold">Friends &amp; Family</p>
-        <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-          Send a Friends &amp; Family payment in any currency to support AuraMusic
-          directly.
-        </p>
-        <div className="mt-3 flex items-center gap-2">
-          <code className="min-w-0 flex-1 truncate rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium dark:border-zinc-800 dark:bg-zinc-900">
-            {DONATION_EMAIL}
-          </code>
-          <button
-            type="button"
-            onClick={() => navigator.clipboard?.writeText(DONATION_EMAIL)}
-            className="shrink-0 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-80 dark:bg-white dark:text-zinc-900"
-          >
-            Copy
-          </button>
-        </div>
-        <p className="mt-3 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-500">
-          Choose the Friends &amp; Family or personal option. Goods and Services is
-          meant for payments for goods, not for support.
-        </p>
-      </div>
     </Modal>
   );
 }
@@ -817,7 +728,7 @@ export default function Home() {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter onDonate={() => setDonateOpen(true)} />
 
       <BackToTop />
 

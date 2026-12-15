@@ -6,12 +6,15 @@ import Image from "next/image";
 import { Download, Play, ArrowLeft, Music2 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import DonateModal from "@/components/DonateModal";
+import BackToTop from "@/components/BackToTop";
 
 const AURAMUSIC_SCHEME = "auramusic://";
 const GITHUB_REPO = "https://github.com/TeamAuraMusic/AuraMusic";
 const DOWNLOAD_URL = `${GITHUB_REPO}/releases/latest/download/AuraMusic.apk`;
 
 export default function PlayPageClient({ videoId }: { videoId: string }) {
+  const [donateOpen, setDonateOpen] = useState(false);
   const [appState, setAppState] = useState<"unknown" | "supported" | "unsupported">(
     "unknown",
   );
@@ -28,7 +31,7 @@ export default function PlayPageClient({ videoId }: { videoId: string }) {
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
       <SiteHeader
-        onDonate={() => {}}
+        onDonate={() => setDonateOpen(true)}
         onDownload={() => window.location.assign(DOWNLOAD_URL)}
       />
 
@@ -115,7 +118,9 @@ export default function PlayPageClient({ videoId }: { videoId: string }) {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter onDonate={() => setDonateOpen(true)} />
+      <BackToTop />
+      <DonateModal isOpen={donateOpen} onClose={() => setDonateOpen(false)} />
     </div>
   );
 }

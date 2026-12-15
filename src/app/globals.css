@@ -36,6 +36,13 @@ html {
   scroll-margin-top: 5rem;
 }
 
+/* Leaves room for the fixed bottom bar on small screens. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Everything animates only when the user asks for motion. */
 @media (prefers-reduced-motion: reduce) {
   html {

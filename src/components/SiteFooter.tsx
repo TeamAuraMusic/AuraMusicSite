@@ -8,9 +8,12 @@ const GITHUB_REPO = "https://github.com/TeamAuraMusic/AuraMusic";
 const RELEASES_URL = "https://github.com/TeamAuraMusic/AuraMusic/releases";
 const TELEGRAM_URL = "https://t.me/AuraMusicUpdates";
 const DISCORD_URL = "https://discord.gg/H6Nvy6Fs7Z";
-const DONATION_EMAIL = "franklinfinyange@gmail.com";
 
-export default function SiteFooter() {
+export default function SiteFooter({
+  onDonate,
+}: {
+  onDonate: () => void;
+}) {
   return (
     <footer className="border-t border-zinc-200/70 bg-white dark:border-zinc-800/70 dark:bg-zinc-950">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -134,12 +137,13 @@ export default function SiteFooter() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={`mailto:${DONATION_EMAIL}`}
+                  <button
+                    type="button"
+                    onClick={onDonate}
                     className="text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
                   >
                     Donate
-                  </a>
+                  </button>
                 </li>
                 <li>
                   <Link

@@ -24,12 +24,24 @@ export default function MobileMenu({
   open: boolean;
   onClose: () => void;
   onDonate: () => void;
-  onDownload: () => void;
+  onDownload?: () => void;
 }) {
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = originalOverflow;
     };
   }, [open]);
 
@@ -47,7 +59,7 @@ export default function MobileMenu({
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className="fixed inset-y-0 right-0 z-[95] flex w-80 max-w-[85vw] flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
+        className="fixed inset-x-0 bottom-0 z-[95] flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-200/70 px-4 dark:border-zinc-800/70">
           <span className="auramusic-gradient-text bg-clip-text text-lg font-semibold text-transparent">
@@ -63,7 +75,7 @@ export default function MobileMenu({
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-4">
+        <nav id="mobile-nav" aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-4">
           <ul className="flex flex-col gap-1">
             {LINKS.map((link) => (
               <li key={link.href}>
@@ -109,16 +121,26 @@ export default function MobileMenu({
             >
               Donate
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onDownload();
-              }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-3 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
-            >
-              Download APK
-            </button>
+            {onDownload ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onDownload();
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-3 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
+              >
+                Download APK
+              </button>
+            ) : (
+              <Link
+                href="/"
+                onClick={onClose}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-3 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-zinc-900"
+              >
+                Download APK
+              </Link>
+            )}
           </div>
         </nav>
       </div>
