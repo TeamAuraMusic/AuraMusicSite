@@ -85,22 +85,30 @@ export default function DonateModal({
         type="button"
         aria-label="Close dialog"
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-zinc-950/50 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-sm"
       />
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl outline-none focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-[1.75rem] border border-line bg-surface p-6 text-foreground shadow-2xl outline-none focus-visible:outline-none"
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 id="donate-modal-title" className="text-lg font-semibold">
-            Support AuraMusic
-          </h2>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ember">
+              Support
+            </p>
+            <h2
+              id="donate-modal-title"
+              className="mt-2 text-xl font-semibold tracking-tight"
+            >
+              Keep AuraMusic independent
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-full p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+            className="rounded-full p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
           >
             <svg
               viewBox="0 0 24 24"
@@ -116,7 +124,7 @@ export default function DonateModal({
           </button>
         </div>
 
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 text-sm leading-relaxed text-muted">
           A direct Friends &amp; Family transfer keeps the project independent.
           Ko-fi and Liberapay are fine too, if you prefer one of them.
         </p>
@@ -126,7 +134,7 @@ export default function DonateModal({
             href={CO_KI_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition-colors hover:border-orange-400 hover:bg-orange-50 dark:border-zinc-800 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10"
+            className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-sm font-medium transition-colors hover:border-ember hover:bg-ember/5"
           >
             Ko-fi
             <ExternalLink className="h-4 w-4 opacity-60" aria-hidden="true" />
@@ -135,32 +143,32 @@ export default function DonateModal({
             href={LIBERAPAY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition-colors hover:border-orange-400 hover:bg-orange-50 dark:border-zinc-800 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10"
+            className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-sm font-medium transition-colors hover:border-ember hover:bg-ember/5"
           >
             Liberapay
             <ExternalLink className="h-4 w-4 opacity-60" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/40">
+        <div className="mt-5 rounded-xl border border-line bg-surface-2/40 p-4">
           <p className="text-sm font-semibold">Friends &amp; Family</p>
-          <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs leading-relaxed text-muted">
             Send a Friends &amp; Family payment in any currency to support
             AuraMusic directly.
           </p>
           <div className="mt-3 flex items-center gap-2">
-            <code className="min-w-0 flex-1 truncate rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium dark:border-zinc-800 dark:bg-zinc-900">
+            <code className="min-w-0 flex-1 truncate rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium">
               {DONATION_EMAIL}
             </code>
             <button
               type="button"
               onClick={() => navigator.clipboard?.writeText(DONATION_EMAIL)}
-              className="shrink-0 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-80 dark:bg-white dark:text-zinc-900"
+              className="shrink-0 rounded-lg bg-aura px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-85"
             >
               Copy
             </button>
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-500">
+          <p className="mt-3 text-[11px] leading-relaxed text-muted">
             Choose the Friends &amp; Family or personal option. Goods and Services
             is meant for payments for goods, not for support.
           </p>

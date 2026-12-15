@@ -54,20 +54,20 @@ const sections = [
 export default function PrivacyPage() {
   const [donateOpen, setDonateOpen] = useState(false);
   return (
-    <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="flex min-h-screen flex-col bg-transparent text-foreground">
       <SiteHeader onDonate={() => setDonateOpen(true)} />
 
       <main className="flex-1">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-3xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500 dark:bg-orange-500/15">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ember/10 text-ember">
               <Shield className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h1 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
                 Privacy Policy
               </h1>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-sm text-muted">
                 Last updated: March 2026
               </p>
             </div>
@@ -77,22 +77,22 @@ export default function PrivacyPage() {
             {sections.map((section) => (
               <section key={section.title}>
                 <h2 className="text-lg font-semibold tracking-tight">{section.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {section.content}
                 </p>
               </section>
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mt-12 rounded-2xl border border-line bg-surface p-5">
             <h2 className="text-base font-semibold">The short version</h2>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               Nothing leaves your device unless you choose to. The app is open
               source, so you can check this yourself in the code.
             </p>
             <Link
               href="/"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500 transition-opacity hover:opacity-80"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ember transition-opacity hover:opacity-80"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to Home

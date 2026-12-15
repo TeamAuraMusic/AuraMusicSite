@@ -424,51 +424,51 @@ export default function ChangelogPage() {
   const [donateOpen, setDonateOpen] = useState(false);
   const handleDonate = () => setDonateOpen(true);
   return (
-    <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="flex min-h-screen flex-col bg-transparent text-foreground">
       <SiteHeader onDonate={handleDonate} />
 
       <main className="flex-1">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-orange-500 dark:text-orange-400">
+        <div className="mx-auto max-w-3xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
+          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-ember">
             Releases
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
             Changelog
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
             What&apos;s new in each release of AuraMusic, in plain language.
           </p>
 
           <div className="relative mt-10 pl-8">
             <div
               aria-hidden="true"
-              className="absolute left-[7px] top-2 bottom-2 w-px bg-zinc-200 dark:bg-zinc-800"
+              className="absolute left-[7px] top-2 bottom-2 w-px bg-line"
             />
             <ol className="space-y-8">
               {releases.map((release, i) => (
                 <li key={release.version} className="relative">
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-8 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full ring-4 ring-white dark:ring-zinc-950 ${
+                    className={`absolute -left-8 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full ring-4 ring-background ${
                       i === 0
-                        ? "bg-gradient-to-br from-orange-500 to-pink-500"
-                        : "bg-zinc-300 dark:bg-zinc-700"
+                        ? "bg-aura"
+                        : "bg-line-strong"
                     }`}
                   />
-                  <article className="rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
+                  <article className="rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong sm:p-6">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-3 py-1 text-sm font-bold text-white">
+                      <span className="rounded-full bg-aura px-3 py-1 text-sm font-bold text-white">
                         {release.version}
                       </span>
-                      <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                      <span className="text-sm text-muted">
                         {release.build}
                       </span>
                       {release.date ? (
-                        <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700 dark:bg-orange-500/10 dark:text-orange-300">
+                        <span className="rounded-full bg-ember/10 px-2 py-0.5 text-xs font-medium text-ember">
                           {release.date}
                         </span>
                       ) : (
-                        <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">
                           Date not set
                         </span>
                       )}
@@ -478,23 +478,23 @@ export default function ChangelogPage() {
                       {release.changes.map((change) => (
                         <li
                           key={change}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember"
                           />
                           <span>{change}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-zinc-200/70 pt-4 text-xs dark:border-zinc-800/70">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-xs">
                       <a
                         href={release.compareUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-orange-500 transition-opacity hover:opacity-80"
+                        className="inline-flex items-center gap-1 font-medium text-ember transition-opacity hover:opacity-80"
                       >
                         Full changelog
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -504,7 +504,7 @@ export default function ChangelogPage() {
                           href={release.releaseUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-orange-500 transition-opacity hover:opacity-80"
+                          className="inline-flex items-center gap-1 font-medium text-ember transition-opacity hover:opacity-80"
                         >
                           Release notes
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -522,7 +522,7 @@ export default function ChangelogPage() {
               href={RELEASES_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
             >
               <GithubIcon className="h-4 w-4" aria-hidden="true" />
               View all releases on GitHub

@@ -5,9 +5,14 @@ import { useRef, useEffect, useState, type ReactNode } from "react";
 interface ScrollRevealProps {
   children: ReactNode;
   delay?: number;
+  className?: string;
 }
 
-export default function ScrollReveal({ children, delay = 0 }: ScrollRevealProps) {
+export default function ScrollReveal({
+  children,
+  delay = 0,
+  className = "",
+}: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -43,7 +48,7 @@ export default function ScrollReveal({ children, delay = 0 }: ScrollRevealProps)
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}
+      } ${className}`}
     >
       {children}
     </div>

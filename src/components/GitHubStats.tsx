@@ -1,6 +1,6 @@
 "use client";
 
-import { Star, Download, Tag } from "lucide-react";
+import { Star, Download, Tag, RefreshCw } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 
 interface Stats {
@@ -65,42 +65,40 @@ export default function GitHubStats() {
   }, [load]);
 
   const items = [
-    { icon: Star, label: "Stars", value: stats.stars.toLocaleString() },
-    { icon: Download, label: "Downloads", value: stats.downloads.toLocaleString() },
-    { icon: Tag, label: "Version", value: stats.version },
+    { icon: Star, label: "stars", value: stats.stars.toLocaleString() },
+    {
+      icon: Download,
+      label: "downloads",
+      value: stats.downloads.toLocaleString(),
+    },
+    { icon: Tag, label: "latest", value: stats.version },
   ];
 
   return (
-    <div className="mx-auto w-full max-w-md">
-      <div className="grid grid-cols-3 gap-2">
-        {items.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border border-zinc-200 bg-white px-2 py-2.5 text-center dark:border-zinc-800 dark:bg-zinc-900"
-          >
-            <item.icon
-              className="mx-auto mb-1 h-4 w-4 text-orange-500 dark:text-orange-400"
-              aria-hidden="true"
-            />
-            <p className="text-sm font-bold tabular-nums">
-              {loading ? "…" : item.value}
-            </p>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400">{item.label}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 flex items-center justify-center gap-2 text-[11px] text-zinc-400 dark:text-zinc-500">
-        {!live && !loading ? (
-          <span>Live counts unavailable</span>
-        ) : null}
-        <button
-          type="button"
-          onClick={load}
-          className="rounded-full px-2 py-0.5 font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
-        >
-          {loading ? "Refreshing…" : "Refresh"}
-        </button>
-      </div>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+      {items.map((item) => (
+        <span key={item.label} className="inline-flex items-center gap-1.5">
+          <item.icon className="h-3.5 w-3.5 text-ember" aria-hidden="true" />
+          <strong className="font-semibold tabular-nums text-foreground">
+            {loading ? "…" : item.value}
+          </strong>
+          {item.label}
+        </span>
+      ))}
+      <button
+        type="button"
+        onClick={load}
+        aria-label="Refresh live GitHub stats"
+        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+      >
+        <RefreshCw
+          className={`h-3 w-3 ${loading ? "animate-spin" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+      {!live && !loading ? (
+        <span className="text-[11px] text-muted/80">Live counts unavailable</span>
+      ) : null}
     </div>
   );
 }
